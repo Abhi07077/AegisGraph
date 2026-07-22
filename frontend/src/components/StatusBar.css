@@ -1,0 +1,200 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   StatusBar — Header bar with gradient accent line
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 52px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(8, 12, 25, 0.99));
+  border-bottom: 1px solid rgba(56, 189, 248, 0.07);
+  position: relative;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+/* Gradient accent line */
+.status-bar::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.25) 15%,
+    rgba(129, 140, 248, 0.35) 50%,
+    rgba(56, 189, 248, 0.25) 85%,
+    transparent 100%
+  );
+}
+
+/* ── Left: Logo ─────────────────────────────────── */
+.sb__left { display: flex; align-items: center; }
+
+.sb__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sb__logo-diamond {
+  font-size: 24px;
+  color: #38bdf8;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.35));
+  animation: diamond-breathe 4s ease-in-out infinite;
+}
+
+@keyframes diamond-breathe {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.08); }
+}
+
+.sb__title {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  margin: 0;
+  background: linear-gradient(135deg, #38bdf8, #818cf8, #38bdf8);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: title-shimmer 6s linear infinite;
+}
+
+@keyframes title-shimmer {
+  to { background-position: 200% center; }
+}
+
+.sb__subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+/* ── Center: Counts ─────────────────────────────── */
+.sb__center { display: flex; align-items: center; }
+
+.sb__counts {
+  display: flex;
+  gap: 14px;
+}
+
+.sb__count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(56, 189, 248, 0.05);
+}
+
+.sb__count--normal  { color: #86efac; }
+.sb__count--warning { color: #fbbf24; }
+.sb__count--alert   { color: #fca5a5; }
+
+.sb__count-num {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.sb__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sb__dot--normal  { background: #22c55e; }
+.sb__dot--warning { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.4); }
+.sb__dot--alert   {
+  background: #ef4444;
+  animation: alert-ring 1.2s ease-in-out infinite;
+}
+
+@keyframes alert-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  50%      { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+}
+
+/* ── Right: Connection + Clock ──────────────────── */
+.sb__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sb__conn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.sb__conn--live {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+.sb__conn--off {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+.sb__conn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.sb__conn--live .sb__conn-dot {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+  animation: subtle-pulse 2s ease-in-out infinite;
+}
+
+.sb__conn--off .sb__conn-dot {
+  background: #ef4444;
+  animation: alert-ring 1.2s ease-in-out infinite;
+}
+
+.sb__clock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sb__clock-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #475569;
+}
+
+.sb__clock-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}

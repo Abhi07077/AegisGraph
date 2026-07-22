@@ -1,0 +1,246 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   OperationsMonitor — Right sidebar
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.opsmon {
+  width: 360px;
+  min-width: 360px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(10, 15, 30, 0.96), rgba(6, 10, 22, 0.99));
+  border-left: 1px solid rgba(56, 189, 248, 0.07);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.opsmon__loading {
+  color: #64748b;
+  text-align: center;
+  padding: 40px 0;
+  font-size: 13px;
+}
+
+/* ── Tabs ───────────────────────────────────────── */
+.opsmon__tabs {
+  display: flex;
+  padding: 10px 10px 0;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.opsmon__tab {
+  flex: 1;
+  padding: 10px 10px;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(56, 189, 248, 0.04);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  color: #64748b;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.opsmon__tab:hover {
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.opsmon__tab--active {
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(56, 189, 248, 0.1);
+}
+
+.opsmon__badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  line-height: 1.3;
+}
+
+.opsmon__badge--warn {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.opsmon__badge--alert {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  animation: badge-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  50%      { box-shadow: 0 0 8px rgba(239, 68, 68, 0.25); }
+}
+
+/* ── Body ───────────────────────────────────────── */
+.opsmon__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.opsmon__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Empty State ────────────────────────────────── */
+.opsmon__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.opsmon__empty-icon {
+  font-size: 28px;
+  color: #22c55e;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.12);
+  margin-bottom: 14px;
+}
+
+.opsmon__empty-text {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.opsmon__empty-sub {
+  font-size: 11px;
+  color: #475569;
+}
+
+/* ── Card (shared) ──────────────────────────────── */
+.ocard {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(56, 189, 248, 0.04);
+  border-left: 3px solid;
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  animation: card-enter 0.3s ease-out;
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.ocard:hover {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(56, 189, 248, 0.1);
+}
+
+.ocard__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.ocard__id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.3px;
+}
+
+.ocard__risk {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ocard__risk--flash {
+  animation: risk-flash 1s ease-in-out infinite;
+}
+
+@keyframes risk-flash {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+
+.ocard__name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 2px;
+}
+
+.ocard__hazard {
+  font-size: 10px;
+  color: #64748b;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+/* ── Forecast badge ─────────────────────────────── */
+.ocard__forecast {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #fbbf24;
+  padding: 5px 10px;
+  background: rgba(251, 191, 36, 0.05);
+  border: 1px solid rgba(251, 191, 36, 0.08);
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.ocard__forecast strong {
+  color: #f59e0b;
+}
+
+/* ── Interlocks ─────────────────────────────────── */
+.ocard__interlocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.interlock {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.interlock--soft {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.12);
+}
+
+.interlock--hard {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.12);
+}

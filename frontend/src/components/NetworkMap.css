@@ -1,0 +1,85 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NetworkMap — React Flow canvas styling
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.netmap {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background: #030712;
+}
+
+.netmap--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── React Flow base overrides ──────────────────── */
+.react-flow__background {
+  background: #030712 !important;
+}
+
+.react-flow__renderer {
+  background: transparent !important;
+}
+
+/* ── Controls ───────────────────────────────────── */
+.rf-controls {
+  border: 1px solid rgba(56, 189, 248, 0.08) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.rf-controls .react-flow__controls-button {
+  background: rgba(10, 15, 30, 0.92) !important;
+  border-color: rgba(56, 189, 248, 0.06) !important;
+  color: #94a3b8 !important;
+  width: 30px !important;
+  height: 30px !important;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rf-controls .react-flow__controls-button:hover {
+  background: rgba(30, 41, 59, 0.9) !important;
+  color: #38bdf8 !important;
+}
+
+.rf-controls .react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+/* ── MiniMap ────────────────────────────────────── */
+.rf-minimap {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+/* ── Edge label badge ───────────────────────────── */
+.aegis-edge-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: rgba(10, 15, 30, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.08);
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.aegis-edge-label__icon {
+  font-size: 9px;
+  line-height: 1;
+}
+
+.aegis-edge-label__factor {
+  font-size: 9px;
+  font-weight: 700;
+  color: #94a3b8;
+}
